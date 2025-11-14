@@ -1,0 +1,16 @@
+# Health (passa pelo logger global)
+curl http://localhost:3000/health
+
+# Endpoint 1: profile (auth exige header)
+curl -H "Authorization: Bearer devtoken" http://localhost:3000/api/profile
+# ou admin:
+curl -H "Authorization: Bearer admintoken" http://localhost:3000/api/profile
+
+# Endpoint 2: admin reports (precisa ser admin + query q)
+curl -H "Authorization: Bearer admintoken" "http://localhost:3000/api/admin/reports?q=october"
+# Teste erro de role:
+curl -H "Authorization: Bearer devtoken" "http://localhost:3000/api/admin/reports?q=october"
+# Teste falta de query:
+curl -H "Authorization: Bearer admintoken" "http://localhost:3000/api/admin/reports"
+
+
